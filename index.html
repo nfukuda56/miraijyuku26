@@ -1,0 +1,2447 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  <title>Reveal JS presentation</title>
+
+  <meta name="description" content="A framework for easily creating beautiful presentations using HTML">
+  <meta name="author" content="Hakim El Hattab">
+
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="libs/reveal.js/4.3.1/reset.css">
+  <link rel="stylesheet" href="libs/reveal.js/4.3.1/reveal.css">
+
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+
+  <!-- highlight Theme -->
+  
+  <link rel="stylesheet" href="libs/highlight.js/11.3.1/styles/monokai.min.css">
+  
+	
+		
+	<link rel="stylesheet" href="libs/reveal.js/4.3.1/plugin/chalkboard/style.css">
+	
+	
+	
+  <link rel="stylesheet" href="libs/reveal.js/4.3.1/plugin/customcontrols/style.css">
+  
+	
+
+
+
+  <!-- Revealjs Theme -->
+  
+  <link rel="stylesheet" href="libs/reveal.js/4.3.1/theme/beige.css" id="theme">
+  
+  
+
+  <link rel="stylesheet" href="libs/styles/tasklist.css">
+	<link rel="stylesheet" href="libs/styles/iota.css">
+	<link rel="stylesheet" href="libs/styles/layout.css">
+
+
+  <!-- Revealjs Theme -->
+  
+
+   <!-- css list -->
+	
+
+   
+
+</head>
+
+<body>
+
+   
+
+  <div class="reveal">
+
+    <!-- Any section element inside of this container is displayed as a slide -->
+    <div class="slides">
+
+      
+
+
+    
+        <section >
+            
+            <!--
+【企画メモ】第４回ものづくり未来応援塾（2026年12月17日 18:00～21:00・150分・8名程度）
+  DXで磨きをかける、ものづくり中小企業の優位性 ～「答えを出すAI」から「一緒に考えるAI」へ～
+  詳細は「第4回_セミナーレジュメ案.md」
+  0〜20分   表紙・講師プロフィール・伝心くん案内・接続テスト（Ｑ１・Ｑ２・Ｑ３受付）
+            → 本日の流れ → Ｑ３の結果                    … 作成済み
+  20〜40分  話題提供（章扉＋12枚）                       … 作成済み
+  40〜75分  ブレスト①（ロウソク・約束・書き出し・Ｑ４・眺める・Ｑ５・Ｑ６・一覧）→ 休憩 … 作成済み（35分に延長）
+  休憩明け  AIが読んだ分類（伝心くんのAI表示用①）       … 作成済み
+  講師の例  杉並電機の4つのマス、AI活用の現在地、Obsidianの会社情報（本番PCにはObsidianがないのでスライド化）
+  以降      ブレスト②（4つのマス・Ｑ７）・ブレスト③（人とAIのクロス・Ｑ８）
+            ・まとめ（深い課題に戻る・課題の共有と納得・社内で試す・Ｑ９・締めくくり）
+            ・次回予告（当社見学＋ワークショップ・目的メモ（さわり）・AIラジオ・Ｑ10） … 作成済み
+  参考資料（10月の資料から）は別ファイル reference_20261217.md に分けた
+【修正案 2026-12-14】⓪付箋の色を 黄＝強み・ピンク＝悩み に変更（図は *_y.svg）。章ラベル（右上）を追加 ①「強みの3つの種類」をブレスト①（Ｑ４の直後）へ移動 ②「会社のことを渡しておく」「前提を渡したAIが返したこと」をブレスト③の「AIにはできないこと」の直後へ移動 ③まとめに「仮説に戻る」「存在意義」の2枚を追加（「最初と今」の後）。変更箇所のノートに【修正案】と記した
+【伝心くん】イベント17「第４回多摩ものづくり未来応援塾」。操作トークンは入れ済み。設問ID：Ｑ１=83／Ｑ２=84／Ｑ３=85／Ｑ４=86／Ｑ５=87／Ｑ６=88（登録・差し替え済み）。
+  Ｑ７=89／Ｑ８=90／Ｑ９=91／Ｑ10=92（2026-12-13 登録）。AI表示用①（AIが読んだ共通点）=93／AI表示用②（AIの組み合わせ案）=94（is_active=false：参加者には配信しない。スライドは drive=0 で表示のみ）。
+-->
+<!--
+【文字の量の目安】大きな文字で、少なく
+  ・1枚に言いたいことは1つ。本文は6行まで
+  ・箇条書きは3〜5項目、1項目は全角20字まで
+  ・文章（lead）は2〜3文。長い引用は配布資料に回し、スライドには要点だけ
+  ・入りきらないときは文字を小さくせず、2枚に分ける
+  ・いちばん小さい文字（注記）でも本文の 0.8 倍（32px）より小さくしない
+
+【16:9 テンプレートのレイアウト】
+  表紙・章扉 …… # 見出し（上下中央）
+  本文 ………… ## 見出し ＋ 箇条書き（中央のまとまり）／ <div class="lead"> で横幅いっぱいの文章
+  一言 ………… 見出しなしで <div class="middle"><p class="big">…</p></div>（キーメッセージ）
+  左右2分割 …… <div class="cols">（1:1）／ cols wide-l（2:1）／ cols wide-r（1:2）
+  左右3分割 …… <div class="cols3">（文字は 0.9 倍・1行に全角10字ほど）／ cols3 cards（カード風）
+  比較 ………… <div class="pair">（左右に同じものを並べる。伝心くんの「最初と今」など）
+  対比カード …… <div class="duo">（横幅いっぱいの2枚のカード。文字は本文より大きめ）
+               ／ duo arrow（左 → 右。真ん中に矢印）
+  div の中で Markdown を書くときは、開始タグの直後と終了タグの直前に空行を入れる。
+
+【サイズの目安（1280×720）】
+  見出し帯ありで使える高さ …… 約 560px（画像は max-height:490px）
+  SVG の viewBox ……………… 帯あり 0 0 1280 560 ／ 全面 0 0 1280 720
+  SVG の文字 ………………… 最小 32px、見出し 48px、補足 40px
+  伝心くん iframe の height … 設問の右列 440 ／ 帯＋全面 560 ／ 比較（pair）480
+-->
+<!--
+【本番環境メモ】
+・画面キャプチャは class="zoom" でマウスを乗せると拡大する。
+・本番はHTMLに書き出してブラウザ（全画面）で表示する方を推奨。VS Codeのプレビューは画面が小さく、拡大した画像が見切れやすい。
+・PDF出力では拡大は効かない（PDF配布資料ではキャプチャは小さいまま）。
+-->
+<style>
+.reveal { font-size: 40px; font-family: "Segoe UI", "Yu Gothic UI", "Meiryo", sans-serif; }  /* 本文の基準サイズ（従来 36px）。半角英数字は Segoe UI、日本語は Yu Gothic UI（オフラインでも同じ表示） */
+.reveal h1 { font-size: 2.0em; font-family: inherit; }  /* # 見出し（80px） */
+.reveal h2 { font-size: 1.3em; }  /* ## 見出し（52px） */
+.reveal h3 { font-size: 1.1em; }  /* ### 見出し */
+.reveal li { font-size: 1.0em; }  /* 箇条書き */
+
+/* 各ページの ## 見出しを上端のヘッダー帯として固定 */
+/* PDF出力では section の padding が 0 に上書きされるため、見出しは通常配置にして本文を押し下げる */
+.reveal .slides section { top: 0 !important; }    /* 行数が少なくても上下中央に寄せない */
+.reveal .slides > section > h1:first-of-type { margin-top: auto; }        /* 表紙・章扉は上下中央（1枚目は先頭に<style>が入るので first-of-type） */
+.reveal .slides section > h2 {
+  margin: 0 0 0.5em 0;   /* 最後の数字が見出しと本文の間隔 */
+  padding: 0.1em 0.3em;
+  text-align: left;
+  background: #dd7e2a;   /* 帯の色 */
+  color: #fff;           /* 文字の色 */
+  text-shadow: none;
+  text-transform: none;   /* テーマの「英字を大文字にする」設定を解除 */
+  font-family: inherit;   /* 英字も本文と同じフォントに */
+}
+
+/* 見出し帯は上端のまま、本文だけを残りの高さの上下中央に置く */
+/* （非表示のスライドは reveal.js が display:none にするので除外。PDF出力では効かず上寄せのまま） */
+.reveal .slides > section:not([style*="none"]) {
+  display: flex !important; flex-direction: column; height: 100%;
+}
+.reveal .slides > section > h2 + * { margin-top: auto; }
+/* 下側の余白は「見えない最後の要素」（::after）に付ける。最後の要素に margin-bottom:auto を付ける方式だと、
+   スライドの最後に発表者ノート（<aside class="notes">、非表示）があるとき余白が効かず、本文が下に寄る。
+   表紙・章扉（h1）と見出し帯（h2）のスライドの両方に効かせる */
+.reveal .slides > section:has(> h1, > h2)::after { content: ""; margin-top: auto; }
+.reveal .slides > section > ul,
+.reveal .slides > section > ol { align-self: center; }   /* 箇条書きは中央寄せのまとまりに */
+
+/* ── 本文：横幅いっぱいの文章 ── */
+.lead { text-align: left; line-height: 1.6; }
+.lead p { margin: 0 0 0.6em 0; }
+
+/* ── 一言（見出しなし・上下中央・大きな文字） ── */
+.reveal .slides > section > .middle { margin:auto 0; text-align:center; }
+.big { font-size:1.4em; font-weight:bold; line-height:1.5; }
+.big em, .big strong { color:#dd7e2a; font-style:normal; }
+
+/* ── 命題・引用（1行で目立たせる） ── */
+.thesis { color:#dd7e2a; font-weight:bold; margin:0 0 0.4em 0; }
+/* ── 数式（HTMLで組む。分数は .frac の中に分子・分母の span を2つ） ── */
+.formula { font-family:"Times New Roman","Cambria Math",serif; font-size:1.3em; margin:0 0 0.2em 0; white-space:nowrap; }
+.formula i { font-style:italic; }
+.frac { display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; font-size:0.8em; line-height:1.15; margin:0 0.1em; }
+.frac > span:first-child { border-bottom:2px solid currentColor; padding:0 0.15em; }
+.frac sup { font-size:0.65em; }
+
+/* ── 並べて見せる品物（イラスト＋名前） ── */
+.items { display:flex; justify-content:space-around; align-items:flex-end; }
+.items figure { margin:0; text-align:center; }
+.items img { margin:0 0.1em !important; vertical-align:bottom; }
+.items figcaption { margin-top:0.2em; }
+
+/* ── 付箋の色（黄＝強み、ピンク＝悩み。2026-12-14 主催の付箋の都合で青から黄に変更） ── */
+.fusen-y { background:#FFE680; padding:0 0.25em; border-radius:4px; }
+.fusen-p { background:#F6BCD0; padding:0 0.25em; border-radius:4px; }
+
+/* ── 注記（いちばん小さい文字。本文の 0.8 倍まで） ── */
+.note { display:block; font-size:0.8em; line-height:1.4; }
+
+/* ── 左右2分割 ── */
+.cols { display:flex; gap:1.5em; align-items:center; }
+.cols > div { flex:1; min-width:0; text-align:left; }
+.cols.wide-l > div:first-child { flex:2; }   /* 左を広く（2:1） */
+.cols.wide-r > div:last-child  { flex:2; }   /* 右を広く（1:2） */
+.cols img { max-width:100%; }
+
+/* ── 左右3分割（1列が約390pxなので文字は 0.9 倍・1行に全角10字ほど） ── */
+.cols3 { display:flex; gap:1em; align-items:stretch; }
+.cols3 > div { flex:1; min-width:0; text-align:left; font-size:0.9em; line-height:1.45; }
+.cols3 h3 { margin:0 0 0.4em 0; font-size:1.15em; color:#dd7e2a; text-transform:none; font-family:inherit; }
+.cols3 ul { margin:0 0 0 1.1em; }
+.cols3 img { max-width:100%; margin:0 0 0.4em 0 !important; }
+/* カード風（薄い背景＋上辺のオレンジ線） */
+.cols3.cards > div { background:#FFF8EE; border-top:6px solid #dd7e2a; border-radius:6px; padding:0.6em 0.8em; }
+
+/* ── 対比カード（横幅いっぱいの2枚。cols より文字を大きく、左右の釣り合いをとる） ── */
+/* 1枚の幅は約 570px。文字 44px で1行に全角11字ほど。項目は短い言葉で4行まで */
+.duo { display:grid; grid-template-columns:1fr 1fr; gap:0.8em; width:100%; align-items:stretch; }
+.duo.arrow { grid-template-columns:1fr auto 1fr; align-items:center; gap:0.4em; }
+.duo .card { background:#FFF8EE; border-top:10px solid #dd7e2a; border-radius:8px;
+             padding:0.35em 0.6em 0.5em; text-align:left; font-size:1.1em; line-height:1.45; height:100%; box-sizing:border-box; }
+.duo .card.alt { border-top-color:#0F6E56; background:#EEF6F2; }   /* 2枚目を色違いに */
+.duo .card h3 { margin:0 0 0.3em 0; font-size:1.1em; color:#dd7e2a; text-transform:none; font-family:inherit; }
+.duo .card.alt h3 { color:#0F6E56; }
+.duo .card p { margin:0.15em 0; }
+.duo .card .sub { font-size:0.75em; opacity:0.85; margin-top:0.5em; }
+.duo .arw { font-size:2.2em; font-weight:bold; color:#dd7e2a; }
+.duo + .note, .duo + p { margin-top:0.6em; text-align:center; }
+
+/* 画像にマウスを乗せると拡大（<img class="zoom">）。倍率は style="--z:1.6" で個別に変更可 */
+.reveal img.zoom { position: relative; z-index: 1; cursor: zoom-in; transition: transform .3s; }
+.reveal img.zoom:hover { transform: scale(var(--z, 2)); z-index: 100; box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.cols > div:first-child img.zoom { transform-origin: left center; }   /* 左列の画像は右へ広がる */
+.cols > div:last-child img.zoom { transform-origin: right center; }   /* 右列の画像は左へ広がる */
+.cols3 > div:first-child img.zoom { transform-origin: left center; }
+.cols3 > div:nth-child(2) img.zoom { transform-origin: center center; }
+.cols3 > div:last-child img.zoom { transform-origin: right center; }
+
+/* 写真の一覧（3列×2行）。16:9 で横に広げると縦にはみ出すので幅は従来どおり 960px */
+.gallery { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; max-width:960px; margin:0 auto; }
+.gallery img { width:100%; margin:0 !important; }
+.gallery img:nth-child(1) { transform-origin: left top; }
+.gallery img:nth-child(2) { transform-origin: center top; }
+.gallery img:nth-child(3) { transform-origin: right top; }
+.gallery img:nth-child(4) { transform-origin: left bottom; }
+.gallery img:nth-child(5) { transform-origin: center bottom; }
+.gallery img:nth-child(6) { transform-origin: right bottom; }
+
+/* ── 比較（左右に同じものを並べる） ── */
+.pair { display:flex; gap:0.5em; }
+.pair > div { flex:1; text-align:center; }
+.pair .cap { font-size:0.8em; font-weight:bold; margin:0 0 0.2em 0; }
+
+/* 伝心くん埋め込み：左＝設問と選択肢、右＝結果（1:1.2。設問を大きく見せる） */
+.split12 { display:flex; gap:1em; align-items:center; }
+.split12 > div:first-child { flex:1; text-align:left; font-size:0.85em; }
+.split12 > div:last-child { flex:1.2; }
+.split12 iframe { display:block; }
+/* 伝心くん埋め込み：見出しに設問、その下を結果で埋める */
+.reveal .slides section > h2.qtitle { font-size:0.9em; }
+[data-denshin-count] { font-size:0.75em; font-weight:normal; opacity:0.85; margin-left:0.5em; }  /* 伝心くんの回答件数（denshin-count.js が書き込む） */
+[data-denshin-count][data-denshin-complete] { color:#059669; }                                    /* 参加予定数に達したら緑 */
+.reveal h2 [data-denshin-count][data-denshin-complete] { color:#fff; font-weight:bold; opacity:1; }  /* 見出し帯（オレンジ）の上では緑が読めないので白の太字に */
+.reveal h2 [data-denshin-count][data-denshin-complete]::after { content:" ✓"; }
+.cntlab { font-size:0.6em; font-weight:normal; opacity:0.85; margin-left:1em; }                    /* 件数の前に付けるラベル（「Ｑ１ 回答」など） */
+
+
+/* ── 章ラベル（いまどの章かを右上に出す。下の script が自動で入れる） ── */
+/* 見出し帯のあるスライドは帯の右端、帯のないスライドは右上に小さな帯で出す。文字は最小の 32px */
+.reveal .slides section > h2:has(> .chap) { position:relative; padding-right:220px; }
+.reveal .chap { font-size:32px; font-weight:normal; line-height:1.2; white-space:nowrap; letter-spacing:0; }
+.reveal h2 > .chap { position:absolute; right:0.5em; top:50%; transform:translateY(-50%); color:#fff; opacity:0.95;
+                     border-left:2px solid rgba(255,255,255,.6); padding-left:0.5em; }
+.reveal .chap.corner { position:absolute; top:0; right:0; background:#dd7e2a; color:#fff; padding:0.15em 0.6em; border-radius:0 0 0 8px; }
+</style>
+<script>
+/* 章ラベル：章扉の1つ目の # 見出し（「話題提供」「ブレスト①」など）を、次の章扉までの各スライドの右上に入れる。
+   ・# 見出しのあるスライド（表紙・章扉）には入れない。表紙の # 見出しは章にしない
+   ・最初の章扉より前のスライドは FIRST の名前。空文字にすると入れない
+   ・章扉の1行目は短く（全角6字まで）。長いと見出し帯の文字と重なる */
+(function () {
+  var FIRST = 'はじめに';
+  function addChapters() {
+    var cur = FIRST;
+    document.querySelectorAll('.reveal .slides > section').forEach(function (sec, i) {
+      var h1 = sec.querySelector(':scope > h1');
+      if (h1) { if (i > 0) cur = h1.textContent.trim(); return; }
+      if (!cur || sec.querySelector('.chap')) return;
+      var lab = document.createElement('span');
+      lab.className = 'chap';
+      lab.textContent = cur;
+      var h2 = sec.querySelector(':scope > h2');
+      if (h2) h2.appendChild(lab); else { lab.classList.add('corner'); sec.appendChild(lab); }
+    });
+  }
+  window.addEventListener('load', function () {
+    if (!window.Reveal) return;
+    if (Reveal.isReady()) addChapters(); else Reveal.on('ready', addChapters);
+  });
+})();
+</script>
+<script>
+/* プレゼン用リモコン対応（送る・戻る＝↓↑、再生・編集切替＝Esc と Shift+F5 を交互に送るタイプ）
+   ・一覧表示中も ↓↑（PageDown/PageUp も）で選択を次／前に動かす
+   ・F5／Shift+F5 ではページを再読み込みせず、一覧表示を閉じるだけにする */
+document.addEventListener('keydown', function (e) {
+  var R = window.Reveal;
+  if (!R || !R.isReady || !R.isReady()) return;
+  if (e.keyCode === 116) {
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (R.isOverview()) R.toggleOverview(false);
+    return;
+  }
+  if (R.isOverview()) {
+    if (e.keyCode === 40 || e.keyCode === 34) { R.right(); e.preventDefault(); e.stopImmediatePropagation(); }
+    else if (e.keyCode === 38 || e.keyCode === 33) { R.left(); e.preventDefault(); e.stopImmediatePropagation(); }
+  }
+}, true);
+</script>
+<!-- 伝心くんを使わない回はこの2つの script ごと消してよい -->
+<!-- 回答件数：data-denshin-count="設問ID" を付けた要素に「18 / 30人」を書き込む（embed.html から件数を受け取るだけで通信は増えない） -->
+<script src="https://nfukuda56.github.io/Enquete-system/denshin-count.js"></script>
+<script>
+/* 伝心くん連動：設問スライドに embed.html を iframe（data-src）で埋め込んでいる
+   ・スライドが表示された瞬間に iframe が読み込まれ、t（操作トークン）で配信中の設問も切り替わる
+   ・事前に管理画面で「プレゼン開始」を押し、管理画面は閉じずに裏に置く（閉じると90秒で待機画面に戻る）
+   ・隣のスライドの iframe を先読みすると、まだ映していない設問が配信されるため preloadIframes を切る
+   ・PDF書き出し（?print-pdf）では全設問が順に配信されるので、このファイルからPDFを作らない */
+(function () {
+  function noPreload() { Reveal.configure({ preloadIframes: false }); }
+  window.addEventListener('load', function () {
+    if (!window.Reveal) return;
+    if (Reveal.isReady()) noPreload(); else Reveal.on('ready', noPreload);
+  });
+})();
+</script>
+<br>
+<h1>DXで磨きをかける、<br>ものづくり中小企業の優位性</h1>
+<h3>～「答えを出すAI」から「一緒に考えるAI」へ～</h3>
+<br>
+第４回ものづくり未来応援塾
+<p>2026年12月17日 18:00～21:00</p>
+<p>東京都商工会連合会　２階会議室</p>
+<p>杉並電機株式会社　取締役社長　福田　礼彦</p>
+
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>講師プロフィール</h2>
+<div style="text-align:left;">
+<h3>福田　礼彦（フクダ　ノリヒコ）<br>杉並電機株式会社　取締役社長</h3>
+<ul>
+<li>羽村市緑ヶ丘の工場で、”コネクタ”という電子部品の<br>小さな端子を沢山作っている会社です</li>
+<li>1/1000ミリ（髪の毛の100分の1）の精度の金属部品。<br>自動車やゲーム機の中に入っています</li>
+</ul>
+</div>
+<img src="images/profile_product.png" style="display:block; width:100%; max-height:200px; object-fit:contain; margin:0.5em auto 0;">
+<aside class="notes">
+・1分。社会人基礎講座（2026年11月27日）の講師プロフィールと同じ内容。
+・ものづくりの現場を持つ中小企業の経営者として、参加者と同じ立場で考えることを一言添える。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>はじめに（１）伝心くんで参加</h2>
+<p>本日は双方向アンケートシステム<br>
+「伝心くん」を使います</p>
+<p>スマホでQRコードを読み取り<br>
+参加者ページを開いてください</p>
+<p>質問ページになると設問が表示されます<br>
+回答を送信してください</p>
+
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>はじめに（２）回答のお願い</h2>
+<p>個人情報は取得していません</p>
+<p>回答には、個人や会社を特定できる<br>
+言葉を入れないでください</p>
+<p>正解はありません<br>
+思ったままを書いてください</p>
+<aside class="notes">
+・Ｑ５・Ｑ６（強み・悩み）は休憩中にAIに読ませる。会社名・製品名・取引先名を書かないことを、ここで一度伝えておく。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- 接続テスト：83・84 は設問登録後に差し替える -->
+<h2>接続テスト（１）</h2>
+<div class="split12">
+<div>
+<h3>Ｑ１：生成ＡＩを<br>使っていますか？</h3>
+<p><span class="note">（複数回答可）</span></p>
+<ol>
+<li>ChatGPT</li>
+<li>Claude</li>
+<li>Gemini</li>
+<li>Copilot</li>
+<li>Grok</li>
+<li>その他</li>
+<li>使っていない</li>
+</ol>
+</div>
+<div>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=83&t=CCxwRusYs6edIZfw" width="100%" height="440" frameborder="0" allowtransparency="true"></iframe>
+</div>
+</div>
+<aside class="notes">
+・スライドを表示すると、参加者のスマホにＱ１が配信される。全員の画面に出ているか確かめる。
+・回答が入らない人がいたら、QRコードの読み取りからやり直してもらう。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>接続テスト（２）</h2>
+<div class="split12">
+<div>
+<h3>Ｑ２：どの程度使っていますか？</h3>
+<ol>
+<li>ほとんど使っていない</li>
+<li>週に数回程度</li>
+<li>ほぼ毎日</li>
+</ol>
+</div>
+<div>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=84&t=CCxwRusYs6edIZfw" width="100%" height="440" frameborder="0" allowtransparency="true"></iframe>
+</div>
+</div>
+<aside class="notes">
+・送るとスマホの設問がＱ２に切り替わることを確かめる（スライドと設問が連動していることを見せる）。
+・使っていない人が多ければ「今日は使い方より考え方の回なので大丈夫」と伝える。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- 接続テスト（３）＝Ｑ３の受付。件数だけ映し、内訳は「本日の流れ」のあとで見せる -->
+<h2>接続テスト（３）文字の入力も試します <span data-denshin-count="85"></span></h2>
+<div class="split12">
+<div>
+<h3>Ｑ３：あなたにとってAIとは？</h3>
+<p>近い番号＋使い方を一言</p>
+<ol>
+<li>答える（調べもの・質問）</li>
+<li>整える（要約・下書き）</li>
+<li>考えを広げる（壁打ち）</li>
+<li>つくる（資料・プログラム）</li>
+<li>任せて進める（手順ごと）</li>
+<li>伴走する（見守り・習慣）</li>
+</ol>
+<p><span class="note">0 使っていない／例「3：企画の壁打ち相手」</span></p>
+</div>
+<div>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=85&t=CCxwRusYs6edIZfw&view=count&title=0" width="100%" height="440" frameborder="0" allowtransparency="true"></iframe>
+</div>
+</div>
+<aside class="notes">
+・「接続テストの最後に、文字の入力も試します」と入るが、「実は今日いちばん大事な問いです。最後にもう一度聞きます」と添える（Ｑ９で同じ問いを聞き、最初と今を比べる）。
+・1〜6は一言ずつ読み上げる。どれが上ということはない。0（使っていない）も歓迎。
+・ここでは件数だけ映す。ほかの人の答えにつられないよう、内訳は「本日の流れ」のあとで見せる。遅れて来た人には、この間に答えてもらう。
+・文字が入力できない人がいたら、ここで助ける（後半のＱ５・Ｑ６・Ｑ８は自由記述）。
+・事前に管理画面で自由記述の投影がオンになっているか確かめる（オフだと次の結果スライドにカードが出ない）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>本日の流れ</h2>
+<div style="font-size:0.85em;">
+<table>
+<thead>
+<tr>
+<th style="text-align:right">時間</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">20分</td>
+<td>はじめに・あなたにとってAIとは？</td>
+</tr>
+<tr>
+<td style="text-align:right">20分</td>
+<td>話題提供：答えを出すAI → 一緒に考えるAI</td>
+</tr>
+<tr>
+<td style="text-align:right">35分</td>
+<td>ブレスト①：選ばれる理由／わたしたちの悩み</td>
+</tr>
+<tr>
+<td style="text-align:right">10分</td>
+<td>休憩（AIが皆さんの回答を読みます）</td>
+</tr>
+<tr>
+<td style="text-align:right">30分</td>
+<td>ブレスト②：強み・悩み × AIで変わること</td>
+</tr>
+<tr>
+<td style="text-align:right">25分</td>
+<td>ブレスト③：異業種クロスとAIの組み合わせ案</td>
+</tr>
+<tr>
+<td style="text-align:right">20分</td>
+<td>まとめ：深い課題を掘り起こす／次回予告</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+・合計160分（会場は180分。残り20分は後で配分を確認する）。
+・この間もＱ３の受付は開いたまま（配信中の設問はＱ３のまま）。まだの人に答えてもらう。
+・休憩中にAIが回答を読むことは、ここで予告しておく（Ｑ５・Ｑ６に会社名などを書かないお願いとつなげる）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- Ｑ３の結果。受付スライドで配信済みなので drive=0（t なし）。遅れた回答も結果に入る -->
+<h2 class="qtitle">Ｑ３：あなたにとってAIとは？ <span data-denshin-count="85"></span></h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=85&drive=0" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・番号の分布を見る。1〜2（答える・整える）が「答えを出すAI」、3以降が「一緒に考えるAI」。本回のサブタイトルとの対応をここで示す。
+・1〜2に寄っていれば「今日はここから一歩広げる回」。3以降が多ければ「それを経営の話に使う回」。
+・おもしろい使い方を2〜3枚拾って、本人に一言聞いてもよい。
+・ここから話題提供へ。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h1>話題提供<br></h1>
+<h1>「答えを出すAI」から<br>「一緒に考えるAI」へ</h1>
+<aside class="notes">
+・20分。リーマン予想（4分）→ 遠い課題と深い課題（4分）→ 経営（4分）→ 4象限（4分）→ 仮説（3分）→ 問いかけ（1分）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>近年のトピック：リーマン予想</h2>
+<p class="formula">ζ(<i>s</i>) = 1 + <span class="frac"><span>1</span><span>2<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>3<sup><i>s</i></sup></span></span> + <span class="frac"><span>1</span><span>4<sup><i>s</i></sup></span></span> + ⋯</p>
+<p class="thesis">ζ(<i>s</i>) = 0 の非自明な解は、すべて実部が 1/2</p>
+<ul>
+<li>1859年に出された素数の難問</li>
+<li>2026年11月、数学者がAIと証明</li>
+<li>証明は1,700万行のプログラム</li>
+<li>正しさは機械が確認、理解はこれから</li>
+</ul>
+<p><span class="note">※2026年12月時点。人が読める形での説明・論文はこれから</span></p>
+<aside class="notes">
+・数式は「こういう式についての問題」と見せるだけ。ζ(s)は 1 + 1/2^s + 1/3^s + … という無限の足し算（を広げたもの）で、それが 0 になる点の並び方が素数の散らばり方を決めている。
+・数学の中身には立ち入らない。「167年」「人が読めない1,700万行」「正しさは機械が確かめ、理解は人に残る」の3点に絞る。
+・11月20日、Anthropic 所属の数学者 Levent Alpöge 氏が、AI「Claude」と約41日間協働して得た証明を、Lean（証明を機械で検査する言語）のライブラリとして公開。
+・翌日、Lean と Mathlib のコミュニティが「命題も証明も正しい」とする共同声明。ただし、人が読める形での議論はまだ誰も書いていない。
+・本人のメモには一般化リーマン予想にも及ぶとあるが、認定の範囲外なので触れない。発表者がAI企業の所属である点も中立に伝える。
+・2026年12月13日に確認。セミナー直前にもう一度確認し、時点を書き換える。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">AIが解けたのは<br><em>ゴールが明確</em>だったから</p>
+<p>問題を定義し、確かめ、意味づけるのは人の仕事</p>
+</div>
+<aside class="notes">
+・「素数の零点はすべて一直線上にあるか」という問題を立てたのは人（1859年のリーマン）。何を解くべきかが決まっていたから、AIは大量の試行錯誤で道を見つけられた。
+・解くことのコストが下がるほど、問いを立てる（問題を定義する）・確かめる・意味を見出すことの重さが増す。
+・では「AIが解ける問題」と「AIが迷う問題」は何が違うのか？ → 次の図へ。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>AIにとっての「遠い課題」と「深い課題」</h2>
+<img src="images/fig_far_deep.svg" style="width:auto; max-width:100%; max-height:560px;">
+<aside class="notes">
+・遠い課題：ゴールが明確で道のりが長い（証明・最適化・コード生成）。大量の試行錯誤で道が見つかる。リーマン予想はこちら。
+・深い課題：ゴールが言葉にならない。表に出ている要望の下に、前提・文脈、感情・価値観があり、本当のゴールは水面の下にある。しかも動く。
+・AIの探索は、言葉になった範囲（水面の上）で横に広がるだけ。
+・問いかけ：「みなさんの仕事は、遠い課題と深い課題のどちらが多いですか？」（挙手か、隣の人と一言）
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">深い課題の中から<br><em>ゴールをどう浮かび上がらせるか？</em></p>
+<p>確かめる・AIと壁打ちする・ブレストで言葉にする</p>
+</div>
+<aside class="notes">
+・深い課題は、AIに「答えて」と頼んでも答えは出ない。まず水面の上に引き上げる（言葉にする）のが人の仕事。
+・確かめる：お客さんや現場に聞く。思い込みを確かめる。
+・AIと壁打ちする：仮説を出させる、反論させる、質問させる。AIの答えのずれから、自分たちの前提に気付く。
+・ブレストで言葉にする：他の人の目、異業種の視点で、当たり前になっていることを表に出す。
+・今日の後半は、この3つを全部やる。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>経営という「最も深い課題」</h2>
+<img src="images/fig_mgmt_deep.svg" style="width:auto; max-width:100%; max-height:440px;">
+<p>あなたの持ち場では、何と何の間で迷いますか？</p>
+<aside class="notes">
+・収益（測れる）と社会性（測りにくい）は、短期・自社では相反し、長期・地域では人材・技能・信頼という共通の土台になる。
+・どこまで先を見て判断するかは経営者の意思。AIに任せると測れる収益の側へ偏る。
+・経営者だけの話ではない。現場・部署にも「納期と品質」「目の前の効率と若手の育成」「今月の数字とお客さんとの信頼」のように、測れるものと測りにくいものの間で決める場面がある。
+・問いかけ：自分の持ち場で、最近迷ったことを一つ思い浮かべてもらう（発表は求めない）。
+・経営が最も深い理由：目的が複数で相反／時間軸で答えが反転／評価者が多い／理念と文脈が渡らない／やり直しがきかない／決めて背負う主体が要る。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">判断材料はAIが厚くする<br><em>決めて背負うのは人</em></p>
+<p>あなたの持ち場で、決めて背負っていることは？</p>
+</div>
+<aside class="notes">
+・AIにできるのは、シナリオの比較・立場ごとの懸念・あえての反論など、判断材料を厚くすること。
+・決めて、その結果に責任を持つのは人。社長に限らず、班長・担当者もそれぞれの持ち場で決めて背負っている。
+・その「決めるときに大事にしていること」が、実はその会社の強みや判断基準になっている。後半のブレストの伏線。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>「測れるか」と「動かせるか」</h2>
+<img src="images/fig_quadrant.svg" style="width:auto; max-width:100%; max-height:560px;">
+<aside class="notes">
+・右上（仕入・コスト）は任せやすい。左上（売上）・右下（人と組織への投資）はAIが材料をつくる。左下（社会性・信頼）は問いを一緒に掘る相棒に。
+・AIに丸投げすると、測れるほうへ、さらに動かせるほうへ偏る。
+・コストで生んだ余力を人と信頼に投じ、時間をかけて売上に返す好循環を回すのが経営の仕事。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">AIに丸投げすると<br><em>測れる側</em>へ偏る</p>
+<p>後半は「強み・悩み × AI」の4つのマスで考えます</p>
+</div>
+<aside class="notes">
+・2つの軸を掛け合わせると、1つの軸では見えないものが見える。ブレスト②のクロス分析（磨く／掘り下げる／補う／見直す）の予告。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>「答えを出すAI」と「一緒に考えるAI」</h2>
+<div class="duo">
+<div class="card">
+<h3>答えを出すAI</h3>
+<p>ゴールが明確な課題</p>
+<p>測れて、動かせる仕事</p>
+<p>速く・多く・正確に</p>
+<p class="sub">Ｑ３の 1 答える／2 整える</p>
+</div>
+<div class="card alt">
+<h3>一緒に考えるAI</h3>
+<p>ゴールが言葉にならない</p>
+<p>経営・信頼・人への投資</p>
+<p>問いを掘り、材料を厚く</p>
+<p class="sub">Ｑ３の 3 考えを広げる 以降</p>
+</div>
+</div>
+<p>今日は右側の使い方を体験します</p>
+<aside class="notes">
+・冒頭のＱ３の分布に戻る。1〜2に寄っていれば「今日はここから一歩広げる回」、3以降が多ければ「今日はそれを経営の話に使う回」。
+・どちらが上という話ではない。答えを出すAIで生んだ時間を、一緒に考えるAIで使う。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>仮説：AIは「規模の差」を縮める</h2>
+<div class="duo arrow">
+<div class="card">
+<h3>AIで安くなる</h3>
+<p>調べる</p>
+<p>書く</p>
+<p>計算する</p>
+<p>試す</p>
+</div>
+<div class="arw">→</div>
+<div class="card alt">
+<h3>相対的に効いてくる</h3>
+<p>小回り</p>
+<p>現場と経営の近さ</p>
+<p>お客さんとの距離</p>
+<p>現場の技能</p>
+</div>
+</div>
+<p><span class="note">結論ではなく、議論の材料として</span></p>
+<aside class="notes">
+・これまで大手が人数と予算でやっていた「調べる・書く・計算する・試す」のコストが、AIで下がる。
+・そうなると、中小企業がもともと持っている小回り、現場と経営の近さ、お客さんとの距離、現場の技能が、相対的に効いてくるのではないか。
+・あくまで仮説。当てはまらないと思う人の意見も歓迎する。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">ただし、同じAIは<br>他社も大手も使える<br><em>誰でもできるようになることは<br>強みではなくなる</em></p>
+</div>
+<aside class="notes">
+・AIで安く速くできるようになったことは、すぐに他社もできるようになる。そこで差はつかない。
+・だから「AIで何ができるか」より先に、「自分たちは何で選ばれているのか」を知っておく必要がある。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">AIが誰にでも同じ答えを出す時代に<br><em>わたしたちが選ばれ続ける理由</em>は<br>何だろうか？</p>
+</div>
+<aside class="notes">
+・ここで話題提供は終わり。この問いを持ったまま、ブレスト①へ。
+・ブレスト①ではAIのことは考えなくてよい、と先に伝えておく。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- ＝＝＝＝＝ ここから「ブレスト①」以降を入れる ＝＝＝＝＝ -->
+<h1>ブレスト①<br></h1>
+<h1>わたしたちが選ばれる理由</h1>
+<aside class="notes">
+・ブレスト①に入る前に、頭の体操（ロウソク）→ ブレストの約束 → つなぎ、の順で考える頭を起動させる。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>頭の体操：ロウソクを壁に付ける</h2>
+<div class="items">
+<figure><img src="images/irasutoya/rousoku_you.png" style="height:250px;"><figcaption>ロウソク</figcaption></figure>
+<figure><img src="images/irasutoya/gabyou_plastic_red.png" style="height:180px;"><img src="images/irasutoya/gabyou_plastic_blue.png" style="height:180px;"><figcaption>画鋲</figcaption></figure>
+<figure><img src="images/irasutoya/match_box.png" style="height:230px;"><figcaption>マッチ</figcaption></figure>
+</div>
+<p class="thesis">ロウが床に垂れないように、ロウソクを壁に付けるには？</p>
+<p>あるのはこの3つだけ。隣の人と相談してもOK</p>
+<aside class="notes">
+・1〜2分。答えはできるだけたくさん出してもらう（思いついた順に口に出してよい）。
+・壁は画鋲が刺さる板の壁。画鋲もマッチも何本使ってもよい。
+・出た答えは否定しない。「画鋲で刺す」「ロウで貼る」が出たら、そのまま受けて次のページへ。
+・元の実験（ダンカーのロウソク問題）は「画鋲の入った箱」だが、今の画鋲はプラスチックケースが多いので、身近なマッチ箱に置き換えている。名前は「マッチ」とだけ書き、「箱」とは言わない（答えへの誘導になるため。口頭でも「マッチ」と呼ぶ）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>いろいろな答え</h2>
+<div class="cols">
+<div>
+<ol>
+<li>画鋲で刺して留める</li>
+<li>ロウを溶かして貼る</li>
+<li>画鋲を何本か打って支える</li>
+</ol>
+<p class="thesis">↓ もっといい答えはないか？</p>
+<p class="big"><em>マッチ箱を台にする</em></p>
+</div>
+<div>
+<img src="images/fig_candle_answer.png" style="width:100%; max-height:470px;">
+</div>
+</div>
+<aside class="notes">
+・マッチを出して空にした中箱を、画鋲で壁に留め、その上にロウソクを立てる。垂れたロウも箱が受ける。
+・1〜3も立派な答え。刺せば割れる・垂れる、貼れば重さで落ちる、と試して分かるから「もっといい答えはないか？」と問える。最初の答えを出すことは、いい答えに届くための必要な道のり。
+・マッチ箱は最初から目の前にあり、マッチを取り出すときに触ってもいたのに、「マッチの入れ物」にしか見えなかった。
+・元の実験では、画鋲を箱から出して渡すと、解ける人がおよそ2倍になった（Adamson, 1952）。5歳児は6〜7歳児より早く解けた。「箱＝入れ物」という思い込みがまだないから（German & Defeyter, 2000）。
+・ダンカーのロウソク問題（Duncker, 1945）。数字は動画の要約から（Obsidian「認知の柔軟性_動画要約」。自動字幕からの要約なので、使う前に出典で確かめる）。
+・イラスト：いらすとや（ロウソク・画鋲・マッチ箱）。答えの図は、いらすとやのロウソクと画鋲に中箱を描き足したもの。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>ブレストの4つの約束</h2>
+<div class="duo">
+<div class="card">
+<h3>批判しない</h3>
+<p>良し悪しは、あとで</p>
+</div>
+<div class="card">
+<h3>自由に</h3>
+<p>突飛な案ほど歓迎</p>
+</div>
+<div class="card alt">
+<h3>数は力（質より量）</h3>
+<p>いい答えは、数の先にある</p>
+</div>
+<div class="card">
+<h3>便乗する</h3>
+<p>人の案に乗っかる</p>
+</div>
+</div>
+<aside class="notes">
+・オズボーンのブレインストーミングの4原則。
+・「数は力」：ロウソクでも、画鋲で刺す・ロウで貼るを出したからこそ、マッチ箱を台にする答えに届いた。最初の答えを出すのをためらわない。
+・「便乗する」：今日は業種も職種も違う人の集まり。「業界が違うから分からない」は弱みではなく、箱を台に見てくれる目になる。
+・意見がぶつかったら「もしこの人の方が正しいとしたら、それはなぜか？」と自問する（後半でAIの案を評価するときにも使う）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>ブレスト①：強みと悩みを書き出す</h2>
+<div class="cols">
+<div>
+<ol>
+<li>まず一人で考える</li>
+<li><span class="fusen-y">黄</span>：わたしたちの強み</li>
+<li><span class="fusen-p">ピンク</span>：わたしたちの悩み</li>
+<li>それぞれ3枚以上</li>
+<li>右下にイニシャル</li>
+<li>書けたら班の模造紙へ</li>
+</ol>
+</div>
+<div>
+<img src="images/fig_mozoushi_b1_y.svg" style="width:100%; max-height:490px;">
+</div>
+</div>
+<aside class="notes">
+・2班に分かれ、班ごとに模造紙1枚。模造紙は横長に置き、真ん中の横線で上＝強み（黄）、下＝悩み（ピンク）に分けておく（事前に線と見出しを書いておく）。
+・1枚に1つ。「数は力」なので、3枚は最低ライン。思いついたら何枚でも。
+・右下のイニシャルは、ブレスト②で自分の付箋を動かすときの目印（同じイニシャルの人がいたら2文字に）。
+・ここではAIのことは考えなくてよい。AIを先に考えると、AIで解けそうなことしか出てこなくなる。
+・会社名・製品名・取引先名は書かない（あとで伝心くんに入力し、AIに読ませるため）。
+・ブレスト②では、この模造紙の真ん中に縦線を1本引き、左右に「自分たちができるようになる」「他社もできるようになる」と書き足して4つのマスにする（ここではまだ言わない）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>手が止まったら</h2>
+<div class="lead">
+<ul>
+<li>お客さんは、なぜ頼んでくれた？</li>
+<li>他社や新人に、驚かれたことは？</li>
+<li>創業から変わらずやっていることは？</li>
+<li>会社案内・社長あいさつには何と？</li>
+<li>その悩み、裏返すと何が言える？</li>
+<li>お客さんが他に移るなら、何が面倒？</li>
+</ul>
+</div>
+<aside class="notes">
+・書き始めて2〜3分、手が止まった人が出たら映す（最初から映しておいてもよい）。
+・「品質が良い」「対応が早い」のような大きな言葉が出たら、「誰の、どの場面で効いているか」と一段小さくしてもらう。
+・裏返しの例：「仕事が人についている」→「人に技能がある」。
+・強みが見つからない人を責めない。「見つからない」こと自体が、強みが当たり前になっている証拠かもしれない。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- Ｑ４：強みの候補（複数選択・3つまで）。選択肢は参加者のスマホに出るので、スライドは結果を全面に -->
+<h2 class="qtitle">Ｑ４：強みかもしれないものは？（3つまで） <span data-denshin-count="86"></span></h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=86&t=CCxwRusYs6edIZfw" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・付箋を書いたあとで、候補から選んで視野を広げる。「当てはまるかもしれない」で選んでよい。特筆すべき強みでなくてよい。
+・分布を映しながら、多い候補より「誰も選ばなかった候補」に注目する（本当に誰にも当てはまらないのか？）。
+・選んだ候補のうち、まだ付箋にしていないものがあれば、自分たちの具体的な場面に言い直して黄に書き足す。
+・選択肢（伝心くんに登録する内容）：
+　1 小ロット・一品ものに応じられる／2 短納期・急な変更に応じられる／3 図面や仕様があいまいでも、相談しながら形にできる／4 試作・開発の段階から関われる／5 加工から組立・検査まで一貫してできる／6 特定の技術・素材・設備に詳しい／7 熟練者の技能・勘がある／8 設備や治具を自分たちで工夫・改造できる／9 品質が安定している／記録がしっかりしている／10 長く付き合っているお客さん・協力会社がある／11 社長や担当者に直接相談できる（判断が速い）／12 地域に根づいている／地域の人が働いている／13 近くにある・すぐ駆けつけられる／14 頼まれたら、まず断らない／15 価格と品質のバランスがちょうどよい／16 同業が減って、頼める先として残っている／17 長い付き合いで、お客さんが他に切り替える手間がない／18 その他
+・13〜17は相対的・消去法的な強みの候補。「比べて少し勝っている」「他が辞めたから残っている」も、選ばれている事実があれば立派な強み。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>強みの3つの種類</h2>
+<div class="cols3 cards">
+<div>
+<h3>絶：絶対的</h3>
+<ul>
+<li>他にはない</li>
+<li>例：特殊な加工技術</li>
+<li>真似されにくい</li>
+</ul>
+</div>
+<div>
+<h3>相：相対的</h3>
+<ul>
+<li>比べると勝っている</li>
+<li>例：近い・速い</li>
+<li>比べやすくなると縮む</li>
+</ul>
+</div>
+<div>
+<h3>消：消去法的</h3>
+<ul>
+<li>他が辞めた・面倒</li>
+<li>例：長年の取引</li>
+<li>頼み直しが楽だと揺らぐ</li>
+</ul>
+</div>
+</div>
+<p><span class="note">選ばれている事実があれば、どれも強み</span></p>
+<aside class="notes">
+・強みには3つの種類がある。絶対的（他にはない、特筆すべきもの）、相対的（比べると勝っている）、消去法的（他が辞めた・選び直すのが面倒だから選ばれている）。
+・相対的・消去法的な強みを低く見ない。選ばれている事実があるなら、それは強みであり、なぜ選ばれているかを知ることで磨ける。
+・2分。【修正案】ブレスト②から、Ｑ４の直後に移した。強みを書き出している段階で種類を知っておくと、相対的・消去法的な強みも付箋にしやすい。
+・自分の黄色い付箋の隅に「絶・相・消」の1字を書いてもらう（ブレスト②の「掘り下げる」で使う）。
+・いま選んだＱ４の13〜17（近い・断らない・価格と品質のバランス・同業が減った・切り替えの手間）は、相対的・消去法的な強みの候補。選んだ人は、それを付箋に書き足してよい。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>他の人の付箋を眺める</h2>
+<div class="lead">
+<p>班の模造紙の前で、他の人の付箋も眺める</p>
+<p>分かりにくい付箋は、書いた人が一言説明する</p>
+<p>聞いて思いついたことは、自分の付箋に書き足す</p>
+</div>
+<aside class="notes">
+・5分。付箋は全員すでに模造紙に貼ってある前提。
+・他社のことなので、評価やアドバイスはしない。聞くのは「これはどんな場面ですか？」くらいでよい。
+・説明しているうちに、本人が気付いていなかった強みが言葉になることがある。ロウソクの「マッチ箱」と同じで、人に説明すると「入れ物」以外の使い道が見えてくる。
+・他の人の付箋を見て、自分の会社にも当てはまると思ったら書き足す（「便乗する」）。業種が違うからこそ気付くこともある。
+・書き足した付箋の右下には自分のイニシャル。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- Ｑ５の受付。件数だけ映す。内訳はＱ６のあと「一覧」で見せる -->
+<h2 class="qtitle">Ｑ５：お客さんが選ぶ理由は？ <span data-denshin-count="87"></span></h2>
+<p>一番言いたい強みを、一言で入力してください</p>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=87&t=CCxwRusYs6edIZfw&view=count&title=0" width="100%" height="420" frameborder="0" allowtransparency="true"></iframe>
+<p><span class="note">会社名・製品名・取引先名は書かない</span></p>
+<aside class="notes">
+・2分。参加者画面の設問文は「お客さんがわたしたちを選ぶ理由は？（一言）」。他の人に言われた強みを書いてもよい。
+・休憩中にAIに読ませることを改めて伝える。会社や個人を特定できる言葉は入れない。
+・件数が出そろったら次へ（Ｑ６に切り替わる）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- Ｑ６の受付。件数だけ映す -->
+<h2 class="qtitle">Ｑ６：わたしたちの悩みは？ <span data-denshin-count="88"></span></h2>
+<p>一番言いたい悩みを、一言で入力してください</p>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=88&t=CCxwRusYs6edIZfw&view=count&title=0" width="100%" height="420" frameborder="0" allowtransparency="true"></iframe>
+<p><span class="note">会社名・製品名・取引先名は書かない</span></p>
+<aside class="notes">
+・2分。参加者画面の設問文は「これがなければ、もっと良い仕事ができるのに、という悩みは？（一言）」。
+・Ｑ５を入れ忘れた人は、このあと一覧を見ている間には入れられない（配信がＱ６に切り替わっているため）。必要なら一覧のあとにＱ５のスライドへ戻る。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>強みと悩みの一覧</h2>
+<div class="pair">
+<div>
+<p class="cap">強み（Ｑ５） <span data-denshin-count="87"></span></p>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=87&drive=0&cols=2" width="100%" height="480" frameborder="0" allowtransparency="true"></iframe>
+</div>
+<div>
+<p class="cap">悩み（Ｑ６） <span data-denshin-count="88"></span></p>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=88&drive=0&cols=2" width="100%" height="480" frameborder="0" allowtransparency="true"></iframe>
+</div>
+</div>
+<aside class="notes">
+・3分。業種が違うのに同じことを言っているもの、意外なものを拾う。
+・強みと悩みが表裏になっているもの（例：「人に技能がある」と「仕事が人についている」）に印をつけておく（ブレスト②で使う）。
+・この一覧は、ブレスト③で「他社の強み」を選ぶ材料にもなる。
+・どちらのiframeも設問を切り替えない（drive=0）。配信はＱ６のまま。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">休憩（10分）</p>
+<p>この間に、AIが皆さんの回答を読みます</p>
+</div>
+<aside class="notes">
+・休憩中に、伝心くんのＱ５・Ｑ６の回答をAI（Claude）に読ませ、①強み・悩みの分類（業種をまたいだ共通点）、②「Aさんの強み × Bさんの悩み」の組み合わせ案10個程度（誰の回答かは出さない）を作らせる。
+・Claude は①②を、伝心くんの「AI表示用」設問（参加者には配信しない。①＝93、②＝94）に1枚ずつカードとして書き込む。書き込んだ瞬間に休憩明けのスライドとブレスト③のスライドに出るので、書き出しのやり直しは要らない。手順は「第4回_本番セッション_冒頭プロンプト.md」。
+・事前に本番と同じ手順でリハーサルし、うまくいかない場合に備えてリハーサル時の出力を予備として用意しておく。
+・配信を止めたい場合は、このスライドに embed.html?qid=0&t=… を width="1" height="1" で置く（今は置いていない）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- ＝＝＝＝＝ 休憩明け ＝＝＝＝＝ -->
+<!-- AIの分類。休憩中に Claude が伝心くんの「AI表示用①」設問（参加者には配信しない）に書き込んだカードを、そのまま映す。drive=0 なので配信は切り替えない -->
+<h2 class="qtitle">休憩のあいだに、AIが読みました</h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=93&drive=0&cols=3" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・3分。Ｑ５（強み）・Ｑ６（悩み）を読んだAIの分類。業種をまたいだ共通点のグループ、強みと悩みが表裏になっている組、Ｑ４で多かった候補と誰も選ばなかった候補。
+・カードは休憩中に Claude が伝心くんの「AI表示用①」設問に書き込んだもの。書き込まれた瞬間にこのスライドへ出るので、書き出しのやり直しは要らない。休憩明けにカードがまだ増えていても、そのまま話し始めてよい。
+・誰の回答かは出ていない。「自分の書いたことが、こうまとめられた」と思った人に一言聞いてもよい。
+・AIのまとめは答えではなく、たたき台。違和感のあるまとめ方があれば拾っておく（ブレスト③の「なぜ使えないか」と同じ使い方）。
+・カードが出ないとき：①管理画面で自由記述の表示がオンか（text_display_enabled）、②Claude の書き込みが終わったか。間に合わなければ、リハーサル時の出力（本番\ai_break_rehearsal.html）を別のタブで映す。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h1>ブレスト②<br></h1>
+<h1>強み・悩み × AIで変わること</h1>
+<aside class="notes">
+・30分。本回の中心となるワーク。経営で使うクロスSWOTの考え方を、AIの文脈に置き換えて使う。
+・話題提供の「測れるか × 動かせるか」の4象限と同じく、2つの軸を掛け合わせて考える。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>AIの風は、全員に吹く</h2>
+<div class="duo">
+<div class="card">
+<h3>追い風</h3>
+<p>自分たちが</p>
+<p>安く・速く・うまく</p>
+<p>できるようになる</p>
+</div>
+<div class="card alt">
+<h3>向かい風</h3>
+<p>他社も同じように</p>
+<p>できるようになる</p>
+<p class="sub">大手・新規参入・海外</p>
+</div>
+</div>
+<p>同じ変化が、両方に吹く</p>
+<aside class="notes">
+・話題提供の「同じAIは他社も大手も使える」をもう一度。AIで起きる変化は、自分たちにとっての追い風であると同時に、他社にとっての追い風（＝自分たちには向かい風）でもある。
+・そこで、変化を「自分たちができるようになる」と「他社もできるようになる」の2列に分けて考える。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- Ｑ７：AIで変わること（複数選択・3つまで）。選択肢は参加者のスマホに出るので、スライドは結果を全面に -->
+<h2 class="qtitle">Ｑ７：関係が深い「AIで変わること」は？ <span data-denshin-count="89"></span></h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=89&t=CCxwRusYs6edIZfw" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・5分。自分たちの仕事に関係が深い変化を3つまで選ぶ。
+・選択肢（伝心くんに登録する内容）：調べもの・比較／資料・提案書づくり／見積・計算／設計案・試作の検討／需要予測・計画／問い合わせ・受注対応／検査・記録／技能やノウハウの記録と伝承／情報発信・PR／採用・教育／その他
+・分布を見て、上位の変化を各班の模造紙の欄外に書いてもらう。足りない変化があれば書き足してよい。
+・回答率が30%を超えるまでグラフは出ない（参加予定数10人なら4人目から）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>4つのマス</h2>
+<img src="images/fig_cross4_y.svg" style="width:auto; max-width:100%; max-height:560px;">
+<aside class="notes">
+・上段＝強み（黄）、下段＝悩み（ピンク）。左列＝自分たちができるようになる（追い風）、右列＝他社もできるようになる（向かい風）。
+・磨く：強みをAIでさらに伸ばす。掘り下げる：その強み、AIで誰でも真似できる？ 真似できない核は何か。
+・補う：悩みをAIで埋める。ここが別日のワークショップでつくるアプリの種になる。見直す：やめる・組む・任せる。競争しない選択はないか。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>講師の例：杉並電機の場合</h2>
+<img src="images/fig_cross4_suginami_y.svg" style="width:auto; max-width:100%; max-height:560px;">
+<aside class="notes">
+・2分。自分の会社を4つのマスに置いてみた例。付箋を貼り直す前に、やり方のイメージをつかんでもらう。
+・磨く：難しい加工（コイニング・難加工材など）を量産の生産性で実現する「高付加価値中量生産」が強み。見積や設計案の検討をAIで速くできれば、受けられる件数が増える。
+・掘り下げる：東京（羽村）の工場で、取引先に近いことは相対的な強み。AIで調べる・比べるのが簡単になると、地方の同業とも比べられやすくなる。それでも選ばれる核は何か？
+・補う：28名中23名が製造部で、業務・設計・品質の間接部門は1〜3人。資料づくりやシステムづくりをAIで補っている。当社が今AIを使っているのは、ほぼこのマス。
+・見直す：技術とQCDを磨いてきた反面、外への発信が弱いという自己認識がある。発信の量はAIで誰でも増やせるので、量では競わず、工場見学やセミナーで「本物を見せる」ほうに力を置く。
+・前提にしたのは、Obsidianに書いてある会社情報（ブレスト③の「当社の例」で紹介）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>付箋を貼り直す</h2>
+<div class="cols">
+<div>
+<ol>
+<li>真ん中に縦線を1本</li>
+<li>左＝自分たちができる</li>
+<li>右＝他社もできる</li>
+<li>付箋を4つのマスへ</li>
+<li>掛けた変化を一言</li>
+<li>同じ内容は重ねる</li>
+</ol>
+</div>
+<div>
+<img src="images/fig_mozoushi_b2_y.svg" style="width:100%; max-height:490px;">
+</div>
+</div>
+<aside class="notes">
+・10分。ブレスト①の模造紙（上＝強み、下＝悩み）の真ん中に縦線を1本足すと4つのマスになる。上の余白に、左「自分たちができる」、右「他社もできる」と書き足す。
+・付箋を、Ｑ７で選んだ変化と掛け合わせて4つのマスに貼り直す。どの変化と掛けたかを付箋に一言書き添える。
+・ここからは「誰が書いたか」より「何が書いてあるか」が大事。班の全員で、誰の付箋でも動かしてよい。イニシャルは気にしなくてよい。
+・同じ・よく似た内容の付箋は重ねて1か所にまとめ、横に枚数（×3など）を書く。重なったところが、班に共通する強み・悩み。
+・1枚の付箋をどちらの列に置くか迷ったら、両方に置いてよい（付箋を書き足す）。「磨く」にも「掘り下げる」にも置ける付箋は、あとで大事になる。
+・掛け合わせる変化はＱ７の上位から選ぶと考えやすい。自分たちに関係がなければ、ほかの変化でもよい。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">どのマスが<em>混んでいる</em>？<br>どのマスが<em>空いている</em>？</p>
+<p>班の模造紙を、全員で眺めます</p>
+</div>
+<aside class="notes">
+・5分。2班の模造紙を見比べる。
+・重ねた付箋の枚数も見る。2班で同じものが重なっていれば、業種をまたいだ共通の強み・悩み。
+・多くの場合「磨く」「補う」（左列）が混み、「掘り下げる」「見直す」（右列）が空く。AIを自分たちの道具として考えるのは自然なこと。右列が空いていること自体が気付き。
+・「見直す」が空いているとき：やめることは誰も言い出しにくい。本当にないか？
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>深掘りの問い</h2>
+<div class="duo">
+<div class="card">
+<h3>磨く</h3>
+<p>浮いた時間を何に使う？</p>
+</div>
+<div class="card alt">
+<h3>掘り下げる</h3>
+<p>真似されても選ばれる？</p>
+</div>
+<div class="card">
+<h3>補う</h3>
+<p>AIで埋めてよい悩み？</p>
+</div>
+<div class="card alt">
+<h3>見直す</h3>
+<p>競争しない選択は？</p>
+</div>
+</div>
+<aside class="notes">
+・10分。4つのマスごとの問い。左（オレンジ）＝自分たちができるようになる、右（緑）＝他社もできるようになる。
+・磨く：AIで速く・多く回せるようになったら、浮いた時間で何をするか。それが次の強みになる。
+・掘り下げる：AIで真似されたとき、それでもお客さんがわたしたちを選ぶ理由は残るか？ 残るとしたら何か？ それが本当の強みの核。
+・補う：その悩みは、AIで埋めてよい悩みか？ たとえば若手が苦労して覚えるべき段取りを、AIに全部任せてしまってよいか。埋めてよい悩みと、埋めてはいけない悩みがある。
+・見直す：他社もAIで同じことができるなら、そこで競争しないという選択もある。やめる、他社と組む、外に任せる。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big"><em>「磨く」にも「掘り下げる」にも</em><br>貼れる付箋が<br>今日いちばん大事な付箋かもしれない</p>
+</div>
+<aside class="notes">
+・同じ強みが、AIで伸ばせる（追い風）と同時に、AIで真似されうる（向かい風）。そこに自分たちの優位性の分かれ目がある。
+・見つかった班があれば紹介してもらう。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">「掘り下げる」に<em>相・消</em>が集まっていないか？</p>
+<p>探す・比べる・頼み直すが楽になると<br>相対的・消去法的な強みは揺らぎやすい</p>
+<p class="thesis">その強みを「そこにしか頼めない」に育てる道は？</p>
+</div>
+<aside class="notes">
+・【修正案】ブレスト①で付箋の隅に書いた「絶・相・消」を見ながら問う（強みの3つの種類はブレスト①に移した）。
+・AIで探す・比べる・頼み直す手間が下がると、「近いから」「他にないから」「切り替えが面倒だから」で選ばれていた強みは揺らぎやすい。
+・一方で、消去法で残った仕事が、気付けば「そこにしか頼めない」絶対的な強みに育っていることもある。選ばれている理由を言葉にし、磨けば近づくかもしれない。
+・逆に「絶」の付箋が「掘り下げる」に貼られたとき：本当に絶対的か？ AIで比べられる時代に、相対的なものに変わらないか？
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>4つのマスとAIの使い方</h2>
+<div style="font-size:0.85em;">
+<table>
+<thead>
+<tr>
+<th>マス</th>
+<th>向いているAIの使い方</th>
+<th>Ｑ３の段階</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>磨く</td>
+<td>強みの仕事を速く・多く回す</td>
+<td>4 つくる／5 任せる</td>
+</tr>
+<tr>
+<td>掘り下げる</td>
+<td>反論役・競合役になってもらう</td>
+<td>3 考えを広げる</td>
+</tr>
+<tr>
+<td>補う</td>
+<td>足りない手・知識を補う道具をつくる</td>
+<td>4 つくる／6 伴走</td>
+</tr>
+<tr>
+<td>見直す</td>
+<td>シナリオを比べ、判断材料を厚くする</td>
+<td>3 考えを広げる</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+・4つのマスは、そのままAIの使い方の違いにもなる。冒頭のＱ３の段階と対応させる。
+・掘り下げる：AIに「競合他社の営業担当として、うちの強みを崩す提案を考えて」と頼むと、強みを問い直す相手になる。
+・見直す：「やめた場合」「組んだ場合」「続けた場合」を並べて比べてもらう。決めるのは人。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>「答えを出すAI」と「一緒に考えるAI」</h2>
+<div class="duo">
+<div class="card">
+<h3>答えを出すAI</h3>
+<p>磨く</p>
+<p>補う</p>
+<p class="sub">左列：自分たちができるようになる</p>
+</div>
+<div class="card alt">
+<h3>一緒に考えるAI</h3>
+<p>掘り下げる</p>
+<p>見直す</p>
+<p class="sub">右列：他社もできるようになる</p>
+</div>
+</div>
+<p>経営に近い判断ほど、右の使い方になる</p>
+<aside class="notes">
+・話題提供の「答えを出すAI」と「一緒に考えるAI」のスライドに戻る。
+・次に、講師の会社（杉並電機）で、AIを実際にどう使っているかを紹介する。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>講師の例：当社のAI活用の現在地</h2>
+<div class="cols3 cards">
+<div>
+<h3>ゴールが明確</h3>
+<ul>
+<li>採用リーフレット</li>
+<li>採用説明会の資料</li>
+</ul>
+</div>
+<div>
+<h3>手順が明確</h3>
+<ul>
+<li>年末調整の計算</li>
+<li>購入品管理</li>
+<li>給与データ変換</li>
+</ul>
+</div>
+<div>
+<h3>一緒に考える</h3>
+<ul>
+<li>社内の制度設計</li>
+<li>企画・論点整理</li>
+</ul>
+</div>
+</div>
+<p><span class="note">間接業務が中心。どの会社でも応用しやすい</span></p>
+<aside class="notes">
+・当社がAIを使っているのは、今のところ主に間接業務。ゴールが明確なもの（求職者向けのリーフレットなど）、手順が明確なもの（システム作成）から始めている。
+・4つのマスでいえば「補う」が中心で、「答えを出すAI」の使い方が多い。
+・一方で、社内の制度設計や企画の論点整理では「一緒に考えるAI」として使っている。
+・詳しい進め方は10月のセミナー「生成AI活用の実用事例」で紹介した（年末調整・採用説明会・購入品管理）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>講師の例：採用説明会（AIとのやり取り）</h2>
+<div class="cols3">
+<div>
+<h3>① メモで依頼</h3>
+<img src="images/capture/saiyo/saiyo_01.jpg" class="zoom" style="--z:2.2">
+</div>
+<div>
+<h3>② 場面を伝える</h3>
+<img src="images/capture/saiyo/saiyo_02.jpg" class="zoom" style="--z:2.2">
+</div>
+<div>
+<h3>③ 1行の案</h3>
+<img src="images/capture/saiyo/saiyo_03.jpg" class="zoom" style="--z:2.2">
+</div>
+</div>
+<p><span class="note">AIが聞き返す → 人が答える → 最終的な言葉は人が選ぶ</span></p>
+<aside class="notes">
+・「ゴールが明確」な使い方の例。面接会での定形の説明（30〜40分）を、写真＋1行テキストのスライドにした。10月のセミナー「生成AI活用の実用事例」で紹介したやり取り。画像にマウスを乗せると拡大する。
+・① メモで依頼：説明の流れ（会社紹介・業界紹介・仕事内容・一日の流れ…）をメモ書きのまま渡した。AIが「対象者は？」「一日の流れの写真は取材済みか？」「成果物の形式は？」と聞き返してきた。答えは「未経験者向け」「文章で作る」「まず骨子だけ確認」。
+・② 場面を伝える：「iPadをモニタにつなぎ、ブラウザで全画面表示。全スライドに写真と1行テキスト」と使う場面を伝えた。AIが写真の枚数と文のトーンを聞き返してきた。
+・③ 1行テキストの案：12枚分の文案が一覧で出てくる。キャッチと説明を混ぜたトーン。最終的な言葉は人が選んだ。
+・ゴールが明確なので、AIは「答えを出すAI」として働く。それでも、何を伝えたいか（目的）と、誰に向けるか（前提）は人が渡している。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>講師の例：完成した採用説明会のスライド</h2>
+<div class="gallery">
+<img src="images/capture/recruit_site/slide_01.jpg" class="zoom">
+<img src="images/capture/recruit_site/slide_03.jpg" class="zoom">
+<img src="images/capture/recruit_site/slide_04.jpg" class="zoom">
+<img src="images/capture/recruit_site/slide_06.jpg" class="zoom">
+<img src="images/capture/recruit_site/slide_11.jpg" class="zoom">
+<img src="images/capture/recruit_site/slide_12.jpg" class="zoom">
+</div>
+<p><span class="note"><a href="https://nfukuda56.github.io/site_recruit/" target="_blank">nfukuda56.github.io/site_recruit/</a></span></p>
+<aside class="notes">
+・前のスライドのやり取りから完成したスライド。iPadをモニタにつなぎ、ブラウザで全画面表示して使う。
+・写真は自社で撮影。文案はAI、最終的な言葉を選ぶのは人。
+・リンクを開くと実物を見せられる（新しいタブで開く）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">それでも、製造業では<br><em>使い始めるだけで</em><br>先駆的な取り組みになる</p>
+</div>
+<aside class="notes">
+・やっていることは、どこの会社の間接業務にも当てはまる、ありふれた使い方。
+・それでも、やり方が固まりやすい（硬直化しやすい）製造業では、使い始めること自体が先駆的な取り組みになりうる。
+・「大きな使い道が見つかってから」ではなく、ゴールや手順が明確な小さな仕事から始めてよい。それが別日のワークショップでつくるもの。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">作業の代わりより<br><em>課題を決める・論点を整理する</em><br>上流で効いた</p>
+<p>使ってみて分かった、期待とのずれ</p>
+</div>
+<aside class="notes">
+・当社でAIを使ってみて、期待と違ったこと。作業の代替より、課題設定・論点整理という上流で効いた。
+・出力をそのまま使える場面は想定より少なく、人が確認する工程は減らない。
+・効果を数字では把握していないが、実感は「重要度の置き方が変わった」。着手できなかったことに手が届き、優先順位が組み替わった。
+・ここからブレスト③へ。他社の強みとAIの案を、自分たちの悩みに当ててみる。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h1>ブレスト③<br></h1>
+<h1>他社の強み × わたしたちの悩み</h1>
+<aside class="notes">
+・25分。異なる業種・職種の参加者が集まる場であることを生かし、他社の強みの「考え方」を自分たちの悩みに移す。
+・前半は人のクロス（7分）、後半はAIのクロス（10分）、当社の例（3分）、最後にＱ８で共有（5分）。
+・【修正案】当社の例（会社のことを渡しておく・2枚）をブレスト②から移したので、各パートを少しずつ詰めた。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>人のクロス</h2>
+<div class="lead">
+<ol>
+<li>Ｑ５の一覧から、自分以外の強みを1つ選ぶ</li>
+<li>自分たちの悩みに当てはめてみる</li>
+</ol>
+</div>
+<p class="thesis">あの会社のやり方を<br>わたしたちの悩みに使うとしたら？</p>
+<aside class="notes">
+・7分。次のスライドでＱ５（強み）の一覧を出したままにする。
+・業種が違うほど、そのままでは使えない。「考え方」だけ借りる。例：「急な変更にも応じられる」強みの考え方を、「人が足りない」悩みに当てると、どうなるか。
+・思いついたら、強み（黄）・悩み（ピンク）と見分けられる付箋に書いて（色は主催に確認。同じ色しかなければ黄に★を付ける）、模造紙の「補う」「見直す」のあたりに貼る。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- Ｑ５の一覧の見せ直し（drive=0）。配信は切り替えない -->
+<h2 class="qtitle">他社の強み（Ｑ５） <span data-denshin-count="87"></span></h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=87&drive=0&cols=3" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・人のクロスの間、映しておく。
+・「この強みを借りたい」と思ったものを1つ選ぶ。選んだ理由を聞くと、その人の悩みが見える。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- AIの組み合わせ案。休憩中に Claude が伝心くんの「AI表示用②」設問に書き込んだカードをそのまま映す -->
+<h2 class="qtitle">AIのクロス：強み × 悩みの組み合わせ案</h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=94&drive=0&cols=2" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・休憩中にAIが、ある回答の強みを、別の回答の悩みに当てはめた案を10個つくった。誰の回答かは出していない。
+・現実的な案だけでなく、わざと大胆な案も混ぜてある（どれかは言わない）。
+・次のスライドで、◎△×を付けてもらう。
+・案が多くてはみ出すときは、カードの中をスクロールできる。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>◎△× を付ける</h2>
+<div class="cols3 cards">
+<div>
+<h3>◎ 使える</h3>
+<ul>
+<li>そのまま</li>
+<li>試してみたい</li>
+</ul>
+</div>
+<div>
+<h3>△ 条件つき</h3>
+<ul>
+<li>こうすれば使える</li>
+<li>条件を言う</li>
+</ul>
+</div>
+<div>
+<h3>× 使えない</h3>
+<ul>
+<li>なぜ使えないか</li>
+<li>理由を言う</li>
+</ul>
+</div>
+</div>
+<p>× の理由が、いちばん大事</p>
+<aside class="notes">
+・10分。前のスライドに戻して、番号ごとに◎△×を聞く。手を挙げてもらう、または班で相談してシールを貼る。
+・×の案は必ず「なぜ使えないか」を説明してもらう。△は「どんな条件なら使えるか」。
+・意見が分かれたら、ブレストの約束の「もしこの人の方が正しいとしたら、それはなぜか？」を使う。
+・必要なら、本番セッションの Claude に「○番の前提を一言で」と頼み、問いかけの文を出させる（判断は参加者に任せる）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">「なぜ使えないか」を説明すると<br><em>AIが知らないこと</em>が言葉になる</p>
+</div>
+<aside class="notes">
+・AIの組み合わせ案には、人なら思いつかないものと、現場を知らないから出るずれたものが混ざる。
+・ずれた案を「なぜ使えないか」と説明するとき、自分たちの暗黙の事情や判断基準が言葉になる。これが「一緒に考えるAI」の使い方であり、別日の計画書に書くべき内容（AIが知らないこと）にもなる。
+・説明の中に、まだ言葉になっていなかった強みが出てくることもある。拾って黄の付箋に書き足す。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>AIにはできないこと</h2>
+<div class="duo">
+<div class="card">
+<h3>渡せばできるようになる</h3>
+<p>社内の暗黙の事情</p>
+<p>過去の経緯</p>
+<p>取引先ごとの癖</p>
+<p>現場の状態</p>
+</div>
+<div class="card alt">
+<h3>本質的に人に残る</h3>
+<p>何を良しとするか決める</p>
+<p>結果に責任を負う</p>
+<p>実物を確かめる</p>
+<p>約束・信頼を引き受ける</p>
+</div>
+</div>
+<aside class="notes">
+・10月のセミナー「生成AI活用の実用事例」で示した整理。
+・×の理由の多くは左側（AIが知らないこと）。渡せばAIの案は良くなる。これが計画書の「AIへの指示内容」になる。
+・右側は、どれだけ渡しても人に残る。これが計画書の「させないこと」「人が決めること」になる。
+・【修正案】次に、左側を当社が実際に渡している例を見せる（2枚）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>当社の例：だから、会社のことを渡しておく</h2>
+<div class="cols">
+<div>
+<h3>前提情報のノート</h3>
+<ul>
+<li>会社概要</li>
+<li>事業・製品（強みと課題）</li>
+<li>組織・体制</li>
+<li>顧客・市場</li>
+</ul>
+</div>
+<div>
+<h3>押さえておく前提</h3>
+<ul>
+<li>現場偏重。間接は1〜3人</li>
+<li>社長が実務まで持つ</li>
+<li>課題は技術ではなく発信</li>
+</ul>
+</div>
+</div>
+<p><span class="note">Obsidian（メモアプリ）に書き、毎回AIに読ませている</span></p>
+<aside class="notes">
+・会社の基本情報を、会社案内ではなく「判断材料として使う内部メモ」としてまとめ、AIに前提情報として渡している。強みも弱みも書いてある。
+・強み：高付加価値中量生産（難しい加工を量産の生産性で）、超精密金型、品質は検査ではなく工程で作り込む、生産進捗の見える化（2019年〜）。
+・課題：技術とQCDを磨いてきた反面、社会との接続が薄くなり、発信する力が弱い。
+・押さえておく前提：全28名中23名が製造部で、設計1名・品質管理1名・業務部3名（間接機能は単数依存）。社長が経営企画・IT・経理・人事・工場管理を兼務し、ITは内製。
+・【修正案】ブレスト②の講師の例から、「AIにはできないこと」の直後に移した。左側「渡せばできるようになる」を、当社では実際に渡している例として見せる。
+・さきほど×が付いた案の多くは、AIが皆さんの会社の前提を知らなかったから。前提を渡しておくと、AIの答えが一般論ではなく「自分たちの場合」になる。
+・取引先名・競合名・売上などはスライドに出さない。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>前提を渡したAIが返したこと</h2>
+<div class="lead">
+<ul>
+<li>指針を先に決めてから使う順序は、多くの会社と逆</li>
+<li>ボトルネックは技術でも費用でもなく、社長と現場の距離</li>
+<li>技能の承継と外観検査は、性質の違う2つのAI</li>
+</ul>
+</div>
+<aside class="notes">
+・会社情報とAI活用の状況（調査票への記入内容）を渡して、AIに見解を求めたときの答え（2026年9月）。
+・1 多くの会社は、ツールを配って使ってもらい、ルールは問題が起きてから作る。当社は利用指針を先に明文化してから対象業務を絞っている。これは対外的にも語れる差分。
+・2 使っているのは社長と一部の社員、決めているのも社長、不安を抱えているのは現場。生産進捗の見える化のときは「現場から改善提案が出る風土」まで到達した。同じ経路（現場が自分の困りごとで使い、結果が目に見える）を再現できるかが分かれ目。
+・3 設計・金型技術の承継は、頭の中にある情報を言葉にして構造化する使い方の延長で、生成AIの筋がよい。外観検査・不良分析・設備異常検知は、生成AIではなく別種のAIとデータ整備が要る。ひとくくりにすると混線する。
+・どれも「答え」ではなく、自分では言葉にしていなかった見方。これが「一緒に考えるAI」。
+・ただし、この見方を採るか、どう動くかを決めるのは人（「AIにはできないこと」の右側）。ここからＱ８へ。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2 class="qtitle">Ｑ８：いちばんおもしろかった組み合わせは？ <span data-denshin-count="90"></span></h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=90&t=CCxwRusYs6edIZfw&cols=3" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・5分。人のクロスでも、AIのクロスでもよい。「◯◯ × ◯◯ → ◯◯」の形で一言。
+・会社名・製品名・取引先名は書かない。
+・入力が出そろったら、2〜3枚を拾って本人に一言聞く。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h1>まとめ<br></h1>
+<h1>深い課題を、掘り起こす</h1>
+<aside class="notes">
+・まとめは、冒頭の話題提供「遠い課題と深い課題」に戻る。
+・時間配分はあとで調整する。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>冒頭の図に戻る</h2>
+<img src="images/fig_far_deep.svg" style="width:auto; max-width:100%; max-height:490px;">
+<p>今日のブレストは、水面の下に潜ってきた</p>
+<aside class="notes">
+・冒頭で見た「遠い課題」と「深い課題」の図。深い課題は、ゴールが言葉にならず、本当のゴールは水面の下にある。AIの探索は、言葉になった範囲（水面の上）で横に広がるだけ。
+・冒頭で「深い課題の中からゴールをどう浮かび上がらせるか？　確かめる・AIと壁打ちする・ブレストで言葉にする」と問いかけた。今日の後半は、その3つを全部やった。
+・ブレスト①：当たり前になっている強み・悩みを付箋にした。ブレスト②：AIの変化と掛け合わせて、言葉になっていなかった課題を見つけた。ブレスト③：AIのずれた案から、自分たちの前提を言葉にした。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>ブレストは、潜って課題を見つけてくること</h2>
+<div class="cols3 cards">
+<div>
+<h3>潜る</h3>
+<ul>
+<li>当たり前の下へ</li>
+<li>他の人の目で</li>
+</ul>
+</div>
+<div>
+<h3>見つける</h3>
+<ul>
+<li>強みと悩みを</li>
+<li>言葉にする</li>
+</ul>
+</div>
+<div>
+<h3>共有する</h3>
+<ul>
+<li>付箋を重ねる</li>
+<li>みんなで見る</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+・ブレストは、深い課題に潜って、課題を見つけてくることそのもの。
+・一人で考えると、当たり前になっていることは見えない。他の人の目（異業種の目）を借りて潜る。
+・見つけたものを付箋にし、模造紙の上で重ねて、みんなで見る。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">何より<em>課題を共有</em>できる<br>だから<em>納得</em>して動ける</p>
+</div>
+<aside class="notes">
+・ブレストのいちばんの効用は、答えを出すことより、課題を共有できること。
+・付箋を重ねた模造紙は、「何が課題か」を全員で見た記録。自分たちで掘り起こした課題なので、そこから先の取り組みに納得感が生まれる。
+・AIに出してもらった答えでは、この納得感は生まれにくい。決めて背負うのは人（話題提供の「経営という最も深い課題」）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">何か掘り起こせるかも<br>と思ったら<br><em>ぜひ社内で試してください</em></p>
+<p>付箋と模造紙があれば始められます</p>
+</div>
+<aside class="notes">
+・今日のやり方（強み・悩みを付箋に → AIで変わることと掛け合わせて4つのマス → 他の人の目を借りる）は、そのまま社内でもできる。
+・社内なら、部署や職種の違う人を混ぜると、異業種の目の代わりになる。
+・休憩中にAIが回答を読んだように、付箋の内容をAIに読ませて組み合わせ案を出させるのも手。ずれた案を「なぜ使えないか」と説明すると、社内の前提が言葉になる。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- Ｑ９の受付。件数だけ映す（Ｑ３と同じ形式）。内訳は次の「最初と今」で見せる -->
+<h2 class="qtitle">Ｑ９：改めて、あなたにとってAIとは？ <span data-denshin-count="91"></span></h2>
+<p>近い番号＋使い方を一言（最初のＱ３と同じ形式）</p>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=91&t=CCxwRusYs6edIZfw&view=count&title=0" width="100%" height="420" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・3分。1 答える／2 整える／3 考えを広げる／4 つくる／5 任せて進める／6 伴走する／0 使っていない。
+・最初に何と書いたかは見ずに答えてもらう。
+・件数が出そろったら次へ。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- 最初と今の比較（表示のみ。t は付けない） -->
+<h2>最初と今</h2>
+<div class="pair">
+<div>
+<p class="cap">最初（Ｑ３） <span data-denshin-count="85"></span></p>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=85&drive=0&cols=2" width="100%" height="480" frameborder="0" allowtransparency="true"></iframe>
+</div>
+<div>
+<p class="cap">今（Ｑ９） <span data-denshin-count="91"></span></p>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=91&drive=0&cols=2" width="100%" height="480" frameborder="0" allowtransparency="true"></iframe>
+</div>
+</div>
+<aside class="notes">
+・3分。番号の分布が、1〜2（答えを出すAI）から3以降（一緒に考えるAI）へ動いたか。
+・番号が変わっていなくても、使い方の一言が変わっている人がいる。拾って聞く。
+・配信はＱ９のまま（両方 drive=0）。
+・このあと話題提供の仮説に戻り、締めくくりの一言で、まとめを区切る。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <!-- 【修正案】話題提供の仮説「AIは規模の差を縮める」に戻る -->
+<h2>仮説に戻る：規模の差が縮まったら</h2>
+<div class="duo arrow">
+<div class="card">
+<h3>縮まる差</h3>
+<p>調べる・書く</p>
+<p>計算する・試す</p>
+<p class="sub">AIで、どの会社もできる</p>
+</div>
+<div class="arw">→</div>
+<div class="card alt">
+<h3>残る差</h3>
+<p>選ばれている理由</p>
+<p>自分たちにしかない問い</p>
+<p class="sub">今日の付箋に書いたもの</p>
+</div>
+</div>
+<p>差が縮まるほど「なぜうちなのか」が問われる</p>
+<aside class="notes">
+・2分。話題提供の「仮説：AIは規模の差を縮める」に戻る。
+・調べる・書く・計算する・試すのコストが下がって大手との差が縮まると、同時に、同業どうしの差も縮まる。最後に残るのは「なぜお客さんはうちを選ぶのか」という各社の存在意義の差。
+・今日、黄色い付箋に書いたもの、「掘り下げる」のマスで残った核が、その手がかり。
+・仮説が当てはまらないと感じた人がいれば、その理由も歓迎する。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">経営者でなくても<br><em>うちの会社は、なぜ必要とされているのか</em><br>を考えてよい</p>
+<p>持ち場から見える存在意義がある</p>
+</div>
+<aside class="notes">
+・1分。参加者の多くは（まだ）経営者ではない。それでも、自社の存在意義は、それぞれの立場で考える必要がある。
+・話題提供の「あなたの持ち場では、何と何の間で迷いますか？」「あなたの持ち場で、決めて背負っていることは？」とつなげる。現場・部署で毎日決めていることの中に、その会社が選ばれている理由が表れている。
+・社長が考える存在意義と、現場から見える存在意義は、同じとは限らない。その違いを持ち寄ることも、ブレストでできる（社内で試す、につなげる）。
+・ここから締めくくりへ。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">AIは誰にでも同じ答えを出す<br>だからこそ<em>自分たちにしかない問い</em>を<br>持っている会社が強くなる</p>
+<p class="thesis">強みは、たいてい足元にある</p>
+</div>
+<aside class="notes">
+・まとめの締めくくり。【修正案】直前の2枚（仮説に戻る・存在意義）を受けて。話題提供の問い「AIが誰にでも同じ答えを出す時代に、わたしたちが選ばれ続ける理由は何だろうか？」への、今日の答えの一つとして。
+・まとめはここで区切り。ここから次回の予告。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h1>次回予告<br></h1>
+<h1>当社見学＋ワークショップ</h1>
+<aside class="notes">
+・ここから次回の予告。今日掘り起こした課題を、次回は計画書とアプリにする。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>次回：当社見学＋ワークショップ</h2>
+<div class="cols">
+<div>
+<h3>すること</h3>
+<ul>
+<li>当社見学</li>
+<li>目的メモ → 計画書</li>
+<li>計画書 → アプリの試作</li>
+</ul>
+</div>
+<div>
+<h3>持ってくるもの</h3>
+<ul>
+<li>目的メモ（このあと紹介）</li>
+<li>社内の一人に聞いた<br>「確かめたい強み」</li>
+</ul>
+</div>
+</div>
+<aside class="notes">
+・今日は「目的を掘る回」、別日は「その目的から計画書とアプリをつくる回」。10月のセミナーの流れ（依頼 → 質問に答える → 計画書 → 実装）で進める。
+・「確かめたい強み」を社内の人かお客さんに一人聞いてきて、別日の冒頭で一言ずつ共有してもらう。
+・日程・場所は（　　　）。
+・持ってきてもらう目的メモを、次のスライドで紹介する（さわり）。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>次回までに：目的メモ</h2>
+<div style="font-size:0.85em;">
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>書くこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仕事の名前</td>
+<td>例：見積の下調べ、日報のまとめ</td>
+</tr>
+<tr>
+<td>なぜ困っているか</td>
+<td>その悩みで、何が起きているか</td>
+</tr>
+<tr>
+<td>何が良くなるか</td>
+<td>時間・品質・人手・技能伝承など</td>
+</tr>
+<tr>
+<td>それでも人が決めること</td>
+<td>最終判断、お客さんとの約束</td>
+</tr>
+<tr>
+<td>AIが知らないこと</td>
+<td>社内の事情、取引先のクセ</td>
+</tr>
+<tr>
+<td>確かめたい強み</td>
+<td>今日見つけた強みの仮説</td>
+</tr>
+</tbody>
+</table>
+</div>
+<aside class="notes">
+・ここは「さわり」。今日は用紙（A5）を配って欄を紹介するだけで、書くのは次回まで（持ち帰り）。
+・今日掘り起こした課題（「補う」マスや、異業種クロスで見つけたもの）から、AIに手伝わせたい仕事を1つ選んで書いてくる。次回のワークショップは、このメモから計画書をつくるところから始める。
+・「それでも人が決めること」「AIが知らないこと」は、ブレスト③の「AIにはできないこと」の右と左。10月のセミナーで示した計画書の「させないこと」「AIへの指示内容」にそのままつながる。
+・最後の欄「確かめたい強み」は、強みの探し方を持ち帰るためのもの。社内の人かお客さんに一人聞いてきてもらう。
+・計画書の項目と考え方は、参考資料（別ファイル reference_20261217.md。10月のセミナーから）にまとめてある。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>記入例：AIラジオ</h2>
+<div style="font-size:0.85em;">
+<table>
+<thead>
+<tr>
+<th>欄</th>
+<th>書いたこと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仕事の名前</td>
+<td>毎朝のニュースの下調べ</td>
+</tr>
+<tr>
+<td>なぜ困っているか</td>
+<td>毎朝ニュースを追う時間がない</td>
+</tr>
+<tr>
+<td>何が良くなるか</td>
+<td>約30分の番組を耳で聞ける</td>
+</tr>
+<tr>
+<td>それでも人が決めること</td>
+<td>話題の範囲、著作権のルール、声</td>
+</tr>
+<tr>
+<td>AIが知らないこと</td>
+<td>避けたい話題、読み間違えやすい言葉</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span class="note">毎朝AIがつくるニュース番組（講師の個人プロジェクト）。このあと聞きます</span></p>
+<aside class="notes">
+・講師の「AIラジオ」を、目的メモの形に当てはめた例。毎朝、Claudeがニュースを検索して2人の掛け合いの台本をつくり、VOICEVOXで音声にして、スマホのアプリで聞ける約30分の番組。すべて無料枠で動く。
+・クロス分析では「毎朝ニュースを追う時間がない」という悩み × 「AIで調べもの・文章づくり・音声化が安くなる」＝「補う」マスの実例。
+・人が決めたこと：番組の形（約30分・毎朝6:15・話題5〜6本）、出演者と声（初回試聴で確定）、話題の範囲（扱う・避けるジャンル）、著作権のルール（記事本文は読まず要点を自分の言葉で、出典名を言う）、読み上げ対策（難読語・英字はかなで書かせる）、失敗したとき（その回だけ止める）、費用（無料枠に収める）。
+・台本づくりは「5 任せて進める」、番組の形や著作権の線引きを考える段階は「3 考えを広げる」。1つのアプリの中に、AIの使い方の段階が混ざっている。
+・記入例はここまで。次のスライドで、AIラジオを実際に聞いてもらう。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <div class="middle">
+<p class="big">例：<em>AIラジオ</em>を聞いてみる</p>
+<p>毎朝AIがニュースを調べ、台本をつくり、<br>声にして届ける約30分の番組</p>
+<p><a href="https://nfukuda56.github.io/ai-radio/" target="_blank">https://nfukuda56.github.io/ai-radio/</a></p>
+</div>
+<aside class="notes">
+・1分ほど、実際にアクセスして冒頭を流す（会場のスピーカーにつないでおく）。リンクは新しいタブで開く。
+・ニュース取得・台本はClaude、受け渡し・保管はSupabase、音声合成はGitHub Actions（VOICEVOX）、再生はGitHub Pages。すべて無料枠。
+・別日に同じものはつくれない（GitHub・Supabase・自動実行の設定まであるため）。「完成形の例と、計画書の実例」として見せる。参加者がつくるのは、目的メモから選んだ小さなアプリ。
+・ものづくり企業向けなら「朝礼ラジオ」（業界ニュース・安全の話題・社内連絡をAIが台本にして読み上げる）。社内情報をAIに渡すときは、個人情報・取引先情報を入れない。
+・声のキャラクターごとの利用規約とクレジット表記の確認も、人が確かめることの例。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2 class="qtitle">Ｑ10：別日につくってみたいものは？ <span data-denshin-count="92"></span></h2>
+<iframe data-src="https://nfukuda56.github.io/Enquete-system/embed.html?qid=92&t=CCxwRusYs6edIZfw&cols=3" width="100%" height="560" frameborder="0" allowtransparency="true"></iframe>
+<aside class="notes">
+・3分。目的メモに書いた仕事でも、それ以外でもよい。「こんな道具があったら」の一言で。
+・回答は次回のワークショップの出発点にする。目的メモに書く仕事を考えるきっかけにもなる。
+</aside>
+            </section>
+    
+
+
+
+    
+        <section >
+            
+            <h2>おわりに</h2>
+<div class="lead">
+<p>本日はありがとうございました</p>
+<p>目的メモを、次回お持ちください</p>
+<p>10月のセミナー「生成AI活用の実用事例」から、用語・計画書の作り方・利用指針を参考資料にまとめました</p>
+</div>
+<aside class="notes">
+・終わったら、管理画面で「プレゼン終了」を押す（閉じただけでは配信中のまま残る）。
+・模造紙を撮影する。伝心くんの回答は別日に再利用する。
+・参考資料は別ファイル（reference_20261217.md）。配布用。
+</aside>
+            </section>
+    
+
+
+    </div>
+
+
+  </div>
+
+  <div class="line top"></div>
+  <div class="line bottom"></div>
+  <div class="line left"></div>
+  <div class="line right"></div>
+
+  <script src="libs/reveal.js/4.3.1/reveal.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/notes/notes.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/markdown/markdown.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/highlight/highlight.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/math/math.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/fullscreen/plugin.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/animate/plugin.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/animate/svg.min.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/anything/plugin.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/anything/Chart.min.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/anything/d3/d3.v3.min.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/anything/d3.patch.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/anything/d3/queue.v1.min.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/anything/d3/topojson.v1.min.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/anything/function-plot.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/customcontrols/plugin.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/embed-tweet/plugin.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/chart/chart.min.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/chart/plugin.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/verticator/verticator.js"></script>
+
+<script src="libs/reveal.js/4.3.1/plugin/zoom/zoom.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/search/search.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/menu/menu.js"></script>
+<script src="libs/reveal.js/4.3.1/plugin/chalkboard/plugin.js"></script>
+
+<!--	<script src="libs/reveal.js/4.3.1/plugin/audio-slideshow/plugin.js"></script>  -->
+<!--	<script src="libs/reveal.js/4.3.1/plugin/audio-slideshow/recorder.js"></script>-->
+<!--	<script src="libs/reveal.js/4.3.1/plugin/audio-slideshow/RecordRTC.js"></script>-->
+
+  
+
+<script>
+  const printPlugins = [
+      RevealNotes,
+      RevealHighlight,
+      RevealMath.MathJax3,
+      RevealAnimate,
+      RevealChalkboard, 
+			RevealEmbedTweet,
+			RevealChart,
+		];
+
+		const plugins =  [...printPlugins,
+		RevealZoom, 
+		RevealSearch, 
+				RevealMarkdown, 
+				RevealMenu, 
+				RevealFullscreen,
+				RevealAnything,
+				//RevealAudioSlideshow,
+				//RevealAudioRecorder,
+				RevealCustomControls, 
+				// poll
+				// question
+				// seminar
+				Verticator 
+				 ]
+
+
+		// Also available as an ES module, see:
+		// https://revealjs.com/initialization/
+		Reveal.initialize({
+			controls: true,
+      controlsTutorial: true,
+      controlsLayout: 'bottom-right',
+      controlsBackArrows: 'faded',
+      progress: true,
+      slideNumber: true,
+      //#showSlideNumber "all" "print" "speaker"
+      hash: true, //# hash: false,
+      //# respondToHashChanges: true,
+      //# history: false,
+      keyboard: true,
+      //#keyboardCondition: null,
+      overview: true,
+      center: false,
+      touch: true,
+      loop: false,
+      rtl: false,
+      //#navigationMode: 'default', linear grid
+      shuffle: false,
+      fragments: true,
+      fragmentInURL: false,
+      embedded: false,
+      help: true,
+      //#pause: true
+      showNotes: false,
+      autoPlayMedia: false, // TODO fix this to a nullable value
+      //#preloadIframes: null. true false
+      //#autoAnimate: true
+      //#autoAnimateMatcher: null,
+      //#autoAnimateEasing: 'ease',
+      //autoAnimateDuration: 1.0,
+      //#autoAnimateUnmatched: true
+      //#autoAnimateStyles: []
+      autoSlide: 0, // TODO fix this to a falseable value
+      autoSlideStoppable: true,
+      autoSlideMethod: '0',
+      defaultTiming: 120,
+      mouseWheel: false,
+      //#previewLinks: false
+      //#postMessage: true, // TODO : this can cause issues with the vscode api ???
+      //#postMessageEvents: false,
+      //#focusBodyOnPageVisibilityChange: true,
+      transition: 'slide',
+      transitionSpeed: 'default',
+      backgroundTransition: 'fade',
+      //#pdfMaxPagesPerSlide: Number.POSITIVE_INFINITY,
+      //#pdfSeparateFragments: true,
+      //#pdfPageHeightOffset: -1,
+      viewDistance: 3,
+      //#mobileViewDistance: 2,
+      display: 'block',
+      //#hideInactiveCursor: true,
+      //#hideCursorTime: 5000
+
+      // Parallax Background
+      parallaxBackgroundImage: '',
+      parallaxBackgroundSize: '',
+      parallaxBackgroundHorizontal: 0,
+      parallaxBackgroundVertical: 0,
+
+      //Presentation Size
+      width: 1280,
+			height: 720,
+			margin: 0.04,
+      minScale: 0.2,
+      maxScale: 2,
+      disableLayout: false,
+
+      audio: {
+        prefix: 'audio/', // audio files are stored in the "audio" folder
+        suffix: '.ogg', // audio files have the ".ogg" ending
+        textToSpeechURL: null, // the URL to the text to speech converter
+        defaultNotes: false, // use slide notes as default for the text to speech converter
+        defaultText: false, // use slide text as default for the text to speech converter
+        advance: 0, // advance to next slide after given time in milliseconds after audio has played, use negative value to not advance
+        autoplay: false, // automatically start slideshow
+        defaultDuration: 5, // default duration in seconds if no audio is available
+        defaultAudios: true, // try to play audios with names such as audio/1.2.ogg
+        playerOpacity: 0.05, // opacity value of audio player if unfocused
+        playerStyle: 'position: fixed; bottom: 4px; left: 25%; width: 50%; height:75px; z-index: 33;', // style used for container of audio controls
+        startAtFragment: false, // when moving to a slide, start at the current fragment or at the start of the slide
+      },
+      
+      chalkboard: { // font-awesome.min.css must be available
+        //src: "chalkboard/chalkboard.json",
+        storage: "chalkboard-demo",
+      },
+      
+			customcontrols: {
+					controls: [
+      						{
+						  id: 'toggle-overview',
+						  title: 'Toggle overview (O)',
+						  icon: '<i class="fa fa-th"></i>',
+						  action: 'Reveal.toggleOverview();'
+						}
+						,
+      {
+        icon: '<i class="fa fa-pen-square"></i>',
+        title: 'Toggle chalkboard (B)',
+        action: 'RevealChalkboard.toggleChalkboard();'
+      },
+      {
+        icon: '<i class="fa fa-pen"></i>',
+        title: 'Toggle notes canvas (C)',
+        action: 'RevealChalkboard.toggleNotesCanvas();'
+      }
+      
+				]
+			},
+			chart: {
+					defaults: { 
+						color: 'lightgray', // color of labels
+						scale: { 
+							beginAtZero: true, 
+							ticks: { stepSize: 1 },
+							grid: { color: "lightgray" } , // color of grid lines
+						},
+					},
+					line: { borderColor: [ "rgba(20,220,220,.8)" , "rgba(220,120,120,.8)", "rgba(20,120,220,.8)" ], "borderDash": [ [5,10], [0,0] ] }, 
+					bar: { backgroundColor: [ "rgba(20,220,220,.8)" , "rgba(220,120,120,.8)", "rgba(20,120,220,.8)" ]}, 
+					pie: { backgroundColor: [ ["rgba(0,0,0,.8)" , "rgba(220,20,20,.8)", "rgba(20,220,20,.8)", "rgba(220,220,20,.8)", "rgba(20,20,220,.8)"] ]},
+					radar: { borderColor: [ "rgba(20,220,220,.8)" , "rgba(220,120,120,.8)", "rgba(20,120,220,.8)" ]}, 
+			},
+			math: {
+				mathjax: 'https://cdn.jsdelivr.net/gh/mathjax/mathjax@2.7.8/MathJax.js',
+				config: 'TeX-AMS_HTML-full',
+				// pass other options into `MathJax.Hub.Config()`
+				TeX: { Macros: { RR: "{\\bf R}" } }
+				},
+				anything: [ 
+				{
+		className: "plot",
+		defaults: {width:500, height: 500, grid:true},
+		initialize: (function(container, options){ options.target = "#"+container.id; functionPlot(options) })
+	 },
+	 {
+		className: "chart",  
+		initialize: (function(container, options){ container.chart = new Chart(container.getContext("2d"), options);  })
+	 },
+	 {
+		className: "anything",
+		initialize: (function(container, options){ if (options && options.initialize) { options.initialize(container)} })
+	 },
+					],
+			// Learn about plugins: https://revealjs.com/plugins/
+			plugins: (window.location.search.match(/print-pdf/gi) ? printPlugins : plugins ) 
+		});
+			
+
+
+	    // Change chalkboard theme : 
+		function changeTheme(input) {
+			var config = {};
+			config.theme = input.value;
+			Reveal.getPlugin("RevealChalkboard").configure(config);
+			input.blur();
+		}
+
+		// // Handle the message inside the webview
+        // window.addEventListener('message', event => {
+
+        //     const message = event.data; // The JSON data our extension sent
+
+        //     switch (message.command) {
+        //         case 'refactor':
+        //             Reveal.toggleHelp();
+        //     }
+        // });
+
+		if (window.location.search.match(/print-pdf-now/gi)) {
+      		setTimeout(() => {
+				window.print();
+			  }, 2500);
+			
+    }
+</script>
+
+</body>
+
+</html>
